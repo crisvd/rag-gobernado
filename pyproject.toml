@@ -1,0 +1,10 @@
+[project]
+name = "rag-gobernado"
+version = "0.1.0"
+description = "Governed internal RAG assistant: permissions, citations, refusal, audit"
+requires-python = ">=3.10"
+dependencies = []
+license = {text = "MIT"}
+
+[tool.setuptools]
+packages = ["ragg"]
