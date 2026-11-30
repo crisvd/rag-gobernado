@@ -94,6 +94,7 @@ Python 3.10+, **no third-party dependencies**.
 | Architecture | [Architecture & data flow](docs/architecture.md) |
 | FinOps | [Cost model](docs/finops-costs.md) |
 | Governance | [Risk matrix (Ley 21.719 / NIST AI RMF)](docs/risk-matrix.md); built with the [AI Governance Playbook](https://github.com/crisvd/ai-governance-playbook) |
+| Operations | [Configuration guide](docs/CONFIGURATION.md) (every variable, constant and demo value) · [What companies ask](docs/enterprise-qa.md) |
 
 ## Known limitations
 
