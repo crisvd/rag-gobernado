@@ -14,7 +14,7 @@
 
 | Question | Answer | Honest gap |
 |----------|--------|------------|
-| Does it hallucinate? | The default generator only copies sentences from retrieved text. With an LLM, answers without valid citations are refused | Citations prove *grounding*, not *truth*: an outdated document still produces a confident wrong answer |
+| Does it hallucinate? | The default generator only copies sentences from retrieved text. With an LLM, answers without valid citations are refused, but an invented sentence next to a cited one is not detected | Citations prove *grounding*, not *truth*: an outdated document still produces a confident wrong answer |
 | How do we measure quality? | 38 eval cases (answerable, permission traps, out-of-scope, injection) with thresholds set in advance, gated in CI | Small set built alongside the system: a regression gate, not independent validation |
 | What happens on a question it can't answer? | Refuses and hands off to a person | Lexical search misses synonyms, so some valid questions are refused (fail-safe) |
 | How do we improve it? | Add real questions to the eval set; add embeddings/hybrid search behind the same `Retriever` and re-run the evals | Needs real, anonymised question logs |

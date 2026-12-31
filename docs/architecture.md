@@ -13,7 +13,7 @@ flowchart TD
     SAN --> G2{Confident? coverage ≥ 0.5 and ≥ 2 terms matched}
     G2 -- no --> R2[Refuse + hand off: refused_no_context]
     G2 -- yes --> GEN[Generator: extractive default / Ollama / Gemini]
-    GEN --> G3{Every claim cites a retrieved source?}
+    GEN --> G3{Cites at least one retrieved source, and none that does not exist?}
     G3 -- no --> R3[Refuse: refused_ungrounded]
     G3 -- yes --> A[Answer + citations]
     R1 --> LOG[(Audit log JSONL, PII masked)]

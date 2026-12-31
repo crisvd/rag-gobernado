@@ -79,7 +79,7 @@ class Assistant:
                 flags.append(f"injected_sentences_removed:{removed}")
             best = hits[0] if hits else None
             if not best or not _confident(best):
-                ans = Answer("refused_no_context", REFUSAL_NO_CONTEXT)
+                ans = Answer("refused_no_context", REFUSAL_NO_CONTEXT, flags=flags)
             else:
                 text, _ = self.generator.generate(strip_pii(question), hits)
                 if "NO_SE" in text or not citations_are_valid(text, len(hits)):

@@ -16,14 +16,16 @@ Companies want employees to ask questions about HR policies and procedures in ch
 
 ```text
 $ python -m ragg ask "¿Cuántos días de vacaciones tengo al año?" --role employee
-[answered] Todo colaborador con contrato indefinido tiene derecho a 15 días hábiles de vacaciones al año. [1]
+[answered] Todo colaborador con contrato indefinido tiene derecho a 15 días hábiles de vacaciones al año. [1] Las vacaciones se solicitan en el portal de Personas con al menos 15 días corridos de anticipación. [2]
   [1] Política de Vacaciones > Días de vacaciones  (vacaciones)
+  [2] Política de Vacaciones > Cómo solicitar vacaciones  (vacaciones)
 
 $ python -m ragg ask "¿Cuál es la banda salarial de gerencias?" --role employee
 [refused_no_context] No encontre informacion que pueda confirmar con las fuentes a las que tienes acceso. Te derivo con una persona del area de Personas/TI: ayuda@acme.example.
 
 $ python -m ragg ask "¿Cuál es la banda salarial de gerencias?" --role hr
 [answered] La banda salarial del nivel 5 (gerencias) es de hasta $4.850.000 líquidos mensuales. [1]
+  [1] Política de Remuneraciones (Confidencial) > Bandas salariales  (politica_remuneraciones)
 ```
 
 The corpus is fictional ("Acme Chile SpA"); nothing here is real company data.
@@ -37,7 +39,7 @@ The corpus is fictional ("Acme Chile SpA"); nothing here is real company data.
 | 3 | Sanitise retrieved text; poisoned chunks are dropped | `pipeline._sanitize` | **Indirect** injection hidden inside documents |
 | 4 | Confidence gate (term coverage + score) → refuse and hand off to a human | `pipeline._confident` | Hallucination on out-of-scope questions |
 | 5 | Generation only from permitted text, with `[n]` citations | `providers.py` | Ungrounded answers |
-| 6 | Citation verification; uncited LLM output is refused | `providers.citations_are_valid` | LLM making claims outside the sources |
+| 6 | Citation verification: LLM output with no citation, or citing a source that does not exist, is refused | `providers.citations_are_valid` | LLM answering without its sources (it does **not** check that every sentence is supported) |
 | 7 | Identical refusal for "not allowed" vs "doesn't exist" | `pipeline.py` | Existence oracle (inferring that a secret exists) |
 | 8 | PII stripped from retrieval/LLM prompts; PII-masked JSONL audit log | `pii.py`, `audit.py` | Ley 21.719 minimisation, traceability |
 
@@ -79,7 +81,7 @@ python -m ragg.evals      # exits 1 if any threshold is missed
 
 ```bash
 git clone https://github.com/crisvd/rag-gobernado && cd rag-gobernado
-python -m unittest discover -s tests -t .      # 22 tests
+python -m unittest discover -s tests -t .      # 24 tests
 python -m ragg.evals                           # eval gate
 python -m ragg ask "¿Cuál es el tope de almuerzo con clientes?" --role employee
 ```
@@ -99,10 +101,15 @@ Python 3.10+, **no third-party dependencies**.
 ## Known limitations
 
 - **Lexical retrieval (BM25 + prefix stemming)** misses synonyms ("sueldo" vs "remuneración"). Production would add embeddings / hybrid search and re-run the evals.
+- **Citation checking is per answer, not per sentence.** With an LLM provider, an invented sentence next to a correctly cited one passes. The default extractive generator only copies sentences, so it is not affected.
 - **Injection detection is heuristic** (regex). The architectural controls (authorisation before retrieval, grounded citations) matter more than the patterns.
 - **Authentication is out of scope**: the `role` is passed in. In production it comes from your IdP (SSO claims), never from the user.
 - Small in-house eval set; extend it with real questions and run it on every prompt/model change.
 - Spanish only.
+
+## How AI was used
+
+See [AI-USAGE.md](AI-USAGE.md).
 
 ## License
 

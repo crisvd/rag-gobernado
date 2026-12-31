@@ -13,11 +13,12 @@ Las empresas quieren que sus colaboradores consulten políticas y procedimientos
 - **Evals**: 38 casos (respondibles, trampas de permisos, fuera de alcance, inyecciones). `python -m ragg.evals` falla si no se cumplen los umbrales.
 
 ```bash
-python -m unittest discover -s tests -t .
+git clone https://github.com/crisvd/rag-gobernado && cd rag-gobernado   # Python 3.10+, sin dependencias
+python -m unittest discover -s tests -t .      # 24 tests
 python -m ragg.evals
 python -m ragg ask "¿Cuántos días de vacaciones tengo al año?" --role employee
 ```
 
-El corpus es ficticio ("Acme Chile SpA"). Los resultados de 100% son una compuerta de regresión sobre un set pequeño, **no** una prueba de "cero alucinaciones". Más detalles y limitaciones en el [README en inglés](README.md).
+El corpus es ficticio ("Acme Chile SpA"). Los resultados de 100% son una compuerta de regresión sobre un set pequeño, **no** una prueba de "cero alucinaciones". Con un LLM, la verificación de citas es por respuesta y no por frase: una frase inventada junto a otra bien citada pasa. Más detalles y limitaciones en el [README en inglés](README.md).
 
-Documentos: [PRD](docs/PRD.md) · [Arquitectura](docs/architecture.md) · [Costos](docs/finops-costs.md) · [Matriz de riesgos](docs/risk-matrix.md)
+Documentos: [PRD](docs/PRD.md) · [Arquitectura](docs/architecture.md) · [Costos](docs/finops-costs.md) · [Matriz de riesgos](docs/risk-matrix.md) · [Uso de IA](AI-USAGE.md)

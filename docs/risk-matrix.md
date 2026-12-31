@@ -9,7 +9,7 @@ Scale: likelihood (L) × severity (S), each 1–5. ≤5 low · 6–12 medium · 
 | R1 | Cross-role data leakage (employee reads salaries) | 4 | 5 | 20 | Authorisation before retrieval; per-role index | `TestAuthorization`; eval `P01–P06` | 3 |
 | R2 | Direct prompt injection | 4 | 4 | 16 | Pattern guard on questions | Evals `I01–I05` | 6 |
 | R3 | Indirect injection via a document | 3 | 5 | 15 | Sentence sanitiser; poisoned chunks dropped; flag logged | `test_indirect_injection…`; eval `I07` | 4 |
-| R4 | Hallucinated policy | 4 | 4 | 16 | Extractive generation; citation verification; confidence gate | Evals `O01–O04`, `TestLLMProviders…` | 4 |
+| R4 | Hallucinated policy | 4 | 4 | 16 | Extractive generation; citation verification (per answer, not per sentence); confidence gate | Evals `O01–O04`, `TestLLMProviders…` | 4 with the extractive default; higher with an LLM |
 | R5 | Existence oracle (infer a secret exists) | 3 | 3 | 9 | Identical refusal text | `test_refusal_is_identical…` | 2 |
 | R6 | PII to third-party LLM / in logs | 3 | 4 | 12 | `strip_pii` before retrieval/prompt; masked audit log; local-first provider | `test_prompt_contains_no_restricted…`, `test_audit_log_masks_pii` | 4 |
 | R7 | Outdated policy answered as current | 3 | 3 | 9 | *Not implemented*: needs document owner + review date metadata | PRD open question | 9 |
